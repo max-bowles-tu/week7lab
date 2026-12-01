@@ -1,82 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Random Element Selector</title>
-    
-</head>
-<body>
-
-    <button id="Pick_Play_Button">Pick and Play 1 </button>
-    <div id="result">Click the button to start!</div>
+  </head>
+  <body>
+    <button id="Pick_Play_Button1">One</button>
+    <button id="Pick_Play_Button2">Two</button>
+    <button id="Pick_Play_Button3">Three</button>
+    <div id="result1">Click any of</div>
+    <div id="result2">the buttons</div>
+    <div id="result3">to start!</div>
 
     <script>
-            
-             const myCtx = new AudioContext();
-            
-            function playNote(someContext, frequency, duration)
-        {
-            const osc1 = new OscillatorNode(someContext);
-            const osc2 = new OscillatorNode(someContext);
-            const osc3 = new OscillatorNode(someContext);
-            const gain = new GainNode(someContext);
-        
-            
-            osc1.frequency.value = frequency;
-            osc2.frequency.value = frequency*2.01;
-            osc3.frequency.value = frequency*1.01;
-            osc1.type = "triangle"
-            osc2.type = "triangle"
-            osc3.type = "sine"
-            gain.gain.value = 0;
+      const myCtx1 = new AudioContext();
 
-            osc1.connect(gain).connect(someContext.destination);
-            osc2.connect(gain).connect(someContext.destination);
-            osc3.connect(gain).connect(someContext.destination);
+      function playNote(someContext, frequency, duration) {
+        const osc1 = new OscillatorNode(someContext);
+        const osc2 = new OscillatorNode(someContext);
+        const osc3 = new OscillatorNode(someContext);
+        const gain = new GainNode(someContext);
 
-            let now = someContext.currentTime;
+        osc1.frequency.value = frequency;
+        osc2.frequency.value = frequency * 2.01;
+        osc3.frequency.value = frequency * 1.01;
+        osc1.type = "sine";
+        osc2.type = "sine";
+        osc3.type = "sine";
+        gain.gain.value = 0;
 
-            gain.gain.linearRampToValueAtTime(0.25, now + 0.01); //attack
-            gain.gain.linearRampToValueAtTime(0.10, now + 0.01 + 0.2)
-            gain.gain.linearRampToValueAtTime(0, now + duration); //release
+        osc1.connect(gain).connect(someContext.destination);
+        osc2.connect(gain).connect(someContext.destination);
+        osc3.connect(gain).connect(someContext.destination);
 
-            osc1.start();
-            osc1.stop(now + duration);
+        let now = someContext.currentTime;
 
-            osc2.start();
-            osc2.stop(now + duration);
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.025); //attack
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.01 + 0.2);
+        gain.gain.linearRampToValueAtTime(0, now + duration); //release
 
-            osc3.start();
-            osc3.stop(now + duration);
+        osc1.start();
+        osc1.stop(now + duration);
 
-        }
-        
-        // 1. Define the array of choices
-        const midiPitches = [60, 62, 63, 67, 69, 72];
+        osc2.start();
+        osc2.stop(now + duration);
 
-        // 2. Create the random picker function
-        const randomPitch = function() {
-            let randomMidiNote = midiPitches[Math.floor(Math.random() * midiPitches.length)];
-            
-            let newFreq = 440 * 2 ** ((randomMidiNote - 69) / 12);
+        osc3.start();
+        osc3.stop(now + duration);
+      }
 
-            return newFreq;
-        }
+      const myCtx2 = new AudioContext();
 
-        // 3. Set up references to the HTML elements
-        const button = document.getElementById("Pick_Play_Button");
-        const resultDisplay = document.getElementById("result");
+      function playNote(someContext, frequency, duration) {
+        const osc4 = new OscillatorNode(someContext);
+        const osc5 = new OscillatorNode(someContext);
+        const osc6 = new OscillatorNode(someContext);
+        const gain = new GainNode(someContext);
 
-        // 4. Trigger the function on click and print the result
-        button.addEventListener("click", function() {
-            const randomChoice = randomPitch(midiPitches);
-            resultDisplay.textContent = randomChoice;
+        osc4.frequency.value = frequency;
+        osc5.frequency.value = frequency * 2.01;
+        osc6.frequency.value = frequency * 1.01;
+        osc4.type = "triangle";
+        osc5.type = "triangle";
+        osc6.type = "triangle";
+        gain.gain.value = 0;
 
-            //5. play the note
-            document.querySelector("#Pick_Play_Button").onclick = () => playNote(myCtx, randomPitch(), 2);
-        });
+        osc4.connect(gain).connect(someContext.destination);
+        osc5.connect(gain).connect(someContext.destination);
+        osc6.connect(gain).connect(someContext.destination);
+
+        let now = someContext.currentTime;
+
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.01); //attack
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.01 + 0.2);
+        gain.gain.linearRampToValueAtTime(0, now + duration); //release
+
+        osc4.start();
+        osc4.stop(now + duration);
+
+        osc5.start();
+        osc5.stop(now + duration);
+
+        osc6.start();
+        osc6.stop(now + duration);
+      }
+
+      const myCtx3 = new AudioContext();
+
+      function playNote(someContext, frequency, duration) {
+        const osc7 = new OscillatorNode(someContext);
+        const osc8 = new OscillatorNode(someContext);
+        const osc9 = new OscillatorNode(someContext);
+        const gain = new GainNode(someContext);
+
+        osc7.frequency.value = frequency;
+        osc8.frequency.value = frequency * 2.01;
+        osc9.frequency.value = frequency * 1.01;
+        osc7.type = "square";
+        osc8.type = "square";
+        osc9.type = "square";
+        gain.gain.value = 0;
+
+        osc7.connect(gain).connect(someContext.destination);
+        osc8.connect(gain).connect(someContext.destination);
+        osc9.connect(gain).connect(someContext.destination);
+
+        let now = someContext.currentTime;
+
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.01); //attack
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.01 + 0.2);
+        gain.gain.linearRampToValueAtTime(0, now + duration); //release
+
+        osc7.start();
+        osc7.stop(now + duration);
+
+        osc8.start();
+        osc8.stop(now + duration);
+
+        osc9.start();
+        osc9.stop(now + duration);
+      }
+
+      // 1. Define the array of choices
+      const midiPitches = [60, 62, 63, 67, 69, 72];
+
+      // 2. Create the random picker function
+      const randomPitch = function () {
+        let randomMidiNote =
+          midiPitches[Math.floor(Math.random() * midiPitches.length)];
+
+        let newFreq = 440 * 2 ** ((randomMidiNote - 69) / 12);
+
+        return newFreq;
+      };
+
+      // 3. Set up references to the HTML elements
+      const button1 = document.getElementById("Pick_Play_Button1");
+      const resultDisplay1 = document.getElementById("result1");
+
+      const button2 = document.getElementById("Pick_Play_Button2");
+      const resultDisplay2 = document.getElementById("result2");
+
+      const button3 = document.getElementById("Pick_Play_Button3");
+      const resultDisplay3 = document.getElementById("result3");
+
+      // 4. Trigger the function on click and print the result
+      button1.addEventListener("click", function () {
+        const randomChoice = randomPitch(midiPitches);
+        resultDisplay1.textContent = randomChoice;
+      });
+
+      button2.addEventListener("click", function () {
+        const randomChoice = randomPitch(midiPitches);
+        resultDisplay2.textContent = randomChoice;
+      });
+
+      button3.addEventListener("click", function () {
+        const randomChoice = randomPitch(midiPitches);
+        resultDisplay3.textContent = randomChoice;
+      });
+      document.querySelector("#Pick_Play_Button1").onclick = () =>
+        playNote(myCtx1, randomPitch(), 2);
+      document.querySelector("#Pick_Play_Button2").onclick = () =>
+        playNote(myCtx2, randomPitch(), 2);
+      document.querySelector("#Pick_Play_Button3").onclick = () =>
+        playNote(myCtx3, randomPitch(), 2);
     </script>
-
-</body>
+  </body>
 </html>
